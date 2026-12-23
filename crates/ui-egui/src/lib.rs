@@ -48,6 +48,8 @@ macro_rules! tlf {
 #[cfg(not(target_arch = "wasm32"))]
 pub mod agents;
 pub mod appearance;
+#[cfg(not(target_arch = "wasm32"))]
+pub mod plugins;
 // Kept for readers not yet migrated: automation::Registry; remove when they migrate
 pub mod automation;
 pub mod control;
@@ -344,6 +346,9 @@ pub struct FilmcraftApp {
     /// Agents in the open window through the ArtCraft Launcher's switch (set by the host).
     #[cfg(not(target_arch = "wasm32"))]
     pub agents: agents::Agents,
+    /// The Plugins panel and the plugin it runs.
+    #[cfg(not(target_arch = "wasm32"))]
+    pub plugins: plugins::Plugins,
     /// The workspace the dock area shows: `ui.dock` stays the saved source of truth, and this
     /// follows it (`dock_ui::sync_live`). One `Arc` across frames, so an idle pass reads no spec.
     pub(crate) dock_live: Arc<dock::Workspace>,

@@ -50,6 +50,8 @@ pub mod multicam;
 pub(crate) mod new_project;
 pub mod notes;
 pub mod panel_state;
+#[cfg(not(target_arch = "wasm32"))]
+pub mod plugins;
 pub mod presets;
 pub mod project;
 pub mod project_dialogs;
@@ -215,6 +217,8 @@ pub fn show(app: &mut FilmcraftApp, ui: &mut egui::Ui, p: PanelKind, rect: egui:
         PanelKind::EssentialSound => essential_sound::show(app, ui),
         PanelKind::TextToSpeech => tts::show(app, ui),
         PanelKind::ProjectNotes => notes::show(app, ui),
+        #[cfg(not(target_arch = "wasm32"))]
+        PanelKind::Plugins => plugins::show(app, ui),
         other => {
             let text = tlf!("{panel} — coming in a later milestone", panel = crate::i18n::I18N.t(crate::i18n::lang(), other.title()));
             use craft::ui::contract::Show as _;

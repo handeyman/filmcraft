@@ -111,6 +111,8 @@ impl FilmcraftApp {
             thumb_used: HashMap::new(),
             #[cfg(not(target_arch = "wasm32"))]
             agents: Default::default(),
+            #[cfg(not(target_arch = "wasm32"))]
+            plugins: Default::default(),
             control_notice: None,
             control_status: None,
             dock_live: Arc::new(dock::Workspace::new(dock::Layout::default())),
@@ -397,6 +399,8 @@ impl FilmcraftApp {
         updates_ui::tick(self, ctx);
         #[cfg(not(target_arch = "wasm32"))]
         self.tick_media_refresh(ctx, now);
+        #[cfg(not(target_arch = "wasm32"))]
+        crate::plugins::tick(self, ctx);
     }
 
     /// Apply engine events that change the active sequence/view, toast or project.
